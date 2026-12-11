@@ -278,12 +278,12 @@
           <div class="consent-box">
             <label class="consent-item">
               <input type="checkbox" id="chkAuthority" onchange="validateStep(8)">
-              <span data-i18n="consentAuthority">Authority &amp; Public Data Consent: I confirm I am at least 18 years old and am the lawful owner or authorized caretaker of this pet, and I consent to making this profile publicly viewable when scanned.</span>
+              <span data-i18n="consentAuthority">Authority &amp; Public Data Consent: I confirm I am at least 18 years old and am the lawful owner or authorized caretaker of this pet, and I consent to making this profile—including my pet's photo, contact details, and entered home address—publicly viewable without login when scanned.</span>
             </label>
             <label class="consent-item">
               <input type="checkbox" id="chkOdmTerms" onchange="validateStep(8)">
               <span>
-                <span data-i18n="consentOdmPre">Contreras Designs LLC ODM Release: I have read and agree to the </span><a href="#" class="consent-link" onclick="openOdmModal(event)" data-i18n="consentOdmLink">Contreras Designs LLC ODM Hardware, Software &amp; Liability Release (CD-PC-1.0)</a><span data-i18n="consentOdmPost">, including passive NFC &amp; IP-alert limits, express negligence release, binding arbitration, and class action waiver.</span>
+                <span data-i18n="consentOdmPre">Contreras Designs LLC ODM Release: I have read and agree to the </span><a href="#" class="consent-link" onclick="openOdmModal(event)" data-i18n="consentOdmLink">Contreras Designs LLC PawTap ODM Hardware, Software &amp; Liability Release (CD-PT-1.0)</a><span data-i18n="consentOdmPost">, including corporate separation from PawTap, non-GPS/non-microchipping disclaimers, full home-address and animal-behavior/bite disclaimers, passive NFC &amp; IP-alert limits, express negligence release, $0.00 liability cap, binding arbitration, and class action waiver.</span>
               </span>
             </label>
           </div>
@@ -331,7 +331,7 @@
     <div id="odmModal" class="modal-overlay" dir="ltr" onclick="handleOdmBackdropClick(event)">
       <div class="legal-modal-card" role="dialog" aria-modal="true" aria-labelledby="odmModalTitle">
         <div class="legal-modal-header">
-          <h3 id="odmModalTitle">Contreras Designs LLC ODM Release (CD-PC-1.0)</h3>
+          <h3 id="odmModalTitle">Contreras Designs LLC PawTap ODM Release (CD-PT-1.0)</h3>
           <button type="button" class="legal-modal-x" aria-label="Close" onclick="closeOdmModal()">&times;</button>
         </div>
         <div id="odmModalBody" class="legal-modal-body" dir="ltr">
@@ -346,7 +346,7 @@
 
     <script>
       const API_URL = "https://script.google.com/macros/s/AKfycbx26HzGh2Vrfz_Aryy4SZwUsY14XTMipEhm7dj2dersu3xekAvUEK_JpQQm-z2EogRB/exec";
-      const ODM_TERMS_VERSION = "CD-PC-1.0";
+      const ODM_TERMS_VERSION = "CD-PT-1.0";
 
       // Extract Tag ID and rescan flag from URL
       const urlParams = new URLSearchParams(window.location.search);
@@ -410,10 +410,10 @@
           emailPlaceholder: 'Enter email address...',
           step8Title: 'All Set!',
           step8Hint: "You've completed all the steps. Please review and accept both statements below to activate this PawTap profile.",
-          consentAuthority: 'Authority & Public Data Consent: I confirm I am at least 18 years old and am the lawful owner or authorized caretaker of this pet, and I consent to making this profile publicly viewable when scanned.',
+          consentAuthority: "Authority & Public Data Consent: I confirm I am at least 18 years old and am the lawful owner or authorized caretaker of this pet, and I consent to making this profile—including my pet's photo, contact details, and entered home address—publicly viewable without login when scanned.",
           consentOdmPre: 'Contreras Designs LLC ODM Release: I have read and agree to the ',
-          consentOdmLink: 'Contreras Designs LLC ODM Hardware, Software & Liability Release (CD-PC-1.0)',
-          consentOdmPost: ', including passive NFC & IP-alert limits, express negligence release, binding arbitration, and class action waiver.',
+          consentOdmLink: 'Contreras Designs LLC PawTap ODM Hardware, Software & Liability Release (CD-PT-1.0)',
+          consentOdmPost: ', including corporate separation from PawTap, non-GPS/non-microchipping disclaimers, full home-address and animal-behavior/bite disclaimers, passive NFC & IP-alert limits, express negligence release, $0.00 liability cap, binding arbitration, and class action waiver.',
           modalClose: 'Close',
           saveActivate: 'Save Profile & Activate',
           savingProfile: 'Saving Profile...'
@@ -452,10 +452,10 @@
           emailPlaceholder: 'Ingrese correo electrónico...',
           step8Title: '¡Todo listo!',
           step8Hint: 'Ha completado todos los pasos. Revise y acepte ambas declaraciones abajo para activar este perfil de PawTap.',
-          consentAuthority: 'Autoridad y consentimiento de datos públicos: Confirmo que tengo al menos 18 años y soy el dueño legal o cuidador autorizado de esta mascota, y doy mi consentimiento para que este perfil sea visible públicamente al escanearse.',
+          consentAuthority: 'Autoridad y consentimiento de datos públicos: Confirmo que tengo al menos 18 años y soy el dueño legal o cuidador autorizado de esta mascota, y doy mi consentimiento para que este perfil—incluyendo la foto de mi mascota, datos de contacto y dirección del hogar ingresada—sea visible públicamente sin inicio de sesión al escanearse.',
           consentOdmPre: 'Exención ODM de Contreras Designs LLC: He leído y acepto el ',
-          consentOdmLink: 'Contrato de Exención de Responsabilidad, Hardware y Software ODM de Contreras Designs LLC (CD-PC-1.0)',
-          consentOdmPost: ', incluidos los límites de NFC pasivo y alertas por IP, la exención expresa por negligencia, el arbitraje vinculante y la renuncia a demandas colectivas.',
+          consentOdmLink: 'Contrato de Exención de Responsabilidad, Hardware y Software ODM de PawTap de Contreras Designs LLC (CD-PT-1.0)',
+          consentOdmPost: ', incluida la separación corporativa de PawTap, avisos de no ser GPS ni microchip, avisos de exposición de dirección y comportamiento/mordeduras de animales, límites de NFC pasivo y alertas por IP, exención expresa por negligencia, límite de responsabilidad de $0.00, arbitraje vinculante y renuncia a demandas colectivas.',
           modalClose: 'Cerrar',
           saveActivate: 'Guardar perfil y activar',
           savingProfile: 'Guardando perfil...'
@@ -494,10 +494,10 @@
           emailPlaceholder: '请输入电子邮箱地址...',
           step8Title: '全部完成！',
           step8Hint: '您已完成所有步骤。请阅读并勾选以下两项声明以保存并激活此 PawTap 档案。',
-          consentAuthority: '权限与公开数据同意：本人确认年满 18 周岁，是该宠物的合法主人或授权照护人，并同意在扫描标签时公开显示此档案信息。',
+          consentAuthority: '权限与公开数据同意：本人确认年满 18 周岁，是该宠物的合法主人或授权照护人，并同意在扫描标签时无需登录即可公开显示此档案信息（包括宠物照片、联系方式及所填写的家庭住址）。',
           consentOdmPre: 'Contreras Designs LLC ODM 免责声明：本人已阅读并同意 ',
-          consentOdmLink: 'Contreras Designs LLC ODM 硬件、软件及责任免除协议 (CD-PC-1.0)',
-          consentOdmPost: '，包括无源 NFC 及 IP 提醒限制、明确过失免责、具有约束力的个人仲裁以及放弃集体诉讼权利。',
+          consentOdmLink: 'Contreras Designs LLC PawTap ODM 硬件、软件及责任免除协议 (CD-PT-1.0)',
+          consentOdmPost: '，包括与 PawTap 的独立法人分离、非 GPS/非植入芯片声明、家庭住址公开及动物行为/咬伤免责、无源 NFC 及 IP 提醒限制、明确过失免责、$0.00 责任上限、具有约束力的个人仲裁以及放弃集体诉讼权利。',
           modalClose: '关闭',
           saveActivate: '保存档案并激活',
           savingProfile: '正在保存档案...'
@@ -536,10 +536,10 @@
           emailPlaceholder: '請輸入電子郵件地址...',
           step8Title: '全部完成！',
           step8Hint: '您已完成所有步驟。請閱讀並勾選以下兩項聲明以儲存並啟用此 PawTap 檔案。',
-          consentAuthority: '權限與公開資料同意：本人確認年滿 18 歲，為該寵物的合法主人或授權照顧者，並同意在掃描標籤時公開顯示此檔案資訊。',
+          consentAuthority: '權限與公開資料同意：本人確認年滿 18 歲，為該寵物的合法主人或授權照顧者，並同意在掃描標籤時無需登入即可公開顯示此檔案資訊（包含寵物照片、聯絡方式及所填寫的家庭住址）。',
           consentOdmPre: 'Contreras Designs LLC ODM 免責聲明：本人已閱讀並同意 ',
-          consentOdmLink: 'Contreras Designs LLC ODM 硬體、軟體及責任免除協議 (CD-PC-1.0)',
-          consentOdmPost: '，包含被動式 NFC 及 IP 通知限制、明確過失免責、具約束力的個人仲裁以及放棄集體訴訟權利。',
+          consentOdmLink: 'Contreras Designs LLC PawTap ODM 硬體、軟體及責任免除協議 (CD-PT-1.0)',
+          consentOdmPost: '，包含與 PawTap 的獨立法人分離、非 GPS／非植入晶片聲明、家庭住址公開及動物行為／咬傷免責、被動式 NFC 及 IP 通知限制、明確過失免責、$0.00 責任上限、具約束力的個人仲裁以及放棄集體訴訟權利。',
           modalClose: '關閉',
           saveActivate: '儲存檔案並啟用',
           savingProfile: '正在儲存檔案...'
@@ -578,10 +578,10 @@
           emailPlaceholder: 'Nhập địa chỉ email...',
           step8Title: 'Hoàn tất!',
           step8Hint: 'Bạn đã hoàn thành tất cả các bước. Vui lòng xem và đồng ý với cả hai tuyên bố bên dưới để kích hoạt hồ sơ PawTap này.',
-          consentAuthority: 'Thẩm quyền & Đồng ý công khai dữ liệu: Tôi xác nhận tôi từ 18 tuổi trở lên và là chủ sở hữu hợp pháp hoặc người chăm sóc được ủy quyền của thú cưng này, và tôi đồng ý cho phép hiển thị công khai hồ sơ này khi thẻ được quét.',
+          consentAuthority: 'Thẩm quyền & Đồng ý công khai dữ liệu: Tôi xác nhận tôi từ 18 tuổi trở lên và là chủ sở hữu hợp pháp hoặc người chăm sóc được ủy quyền của thú cưng này, và tôi đồng ý cho phép hiển thị công khai hồ sơ này—bao gồm ảnh thú cưng, thông tin liên hệ và địa chỉ nhà đã nhập—mà không cần đăng nhập khi thẻ được quét.',
           consentOdmPre: 'Miễn trừ trách nhiệm ODM của Contreras Designs LLC: Tôi đã đọc và đồng ý với ',
-          consentOdmLink: 'Thỏa thuận Miễn trừ Trách nhiệm Phần cứng, Phần mềm & ODM của Contreras Designs LLC (CD-PC-1.0)',
-          consentOdmPost: ', bao gồm giới hạn của NFC thụ động & cảnh báo IP, miễn trừ sơ suất rõ ràng, trọng tài ràng buộc và từ bỏ quyền kiện tập thể.',
+          consentOdmLink: 'Thỏa thuận Miễn trừ Trách nhiệm Phần cứng, Phần mềm & ODM PawTap của Contreras Designs LLC (CD-PT-1.0)',
+          consentOdmPost: ', bao gồm sự tách biệt pháp nhân với PawTap, tuyên bố không phải GPS/không thay thế vi mạch, miễn trừ lộ địa chỉ nhà và hành vi/cắn của vật nuôi, giới hạn của NFC thụ động & cảnh báo IP, miễn trừ sơ suất rõ ràng, mức trần trách nhiệm $0.00, trọng tài ràng buộc và từ bỏ quyền kiện tập thể.',
           modalClose: 'Đóng',
           saveActivate: 'Lưu hồ sơ & Kích hoạt',
           savingProfile: 'Đang lưu hồ sơ...'
@@ -620,10 +620,10 @@
           emailPlaceholder: 'أدخل البريد الإلكتروني...',
           step8Title: 'كل شيء جاهز!',
           step8Hint: 'لقد أكملت جميع الخطوات. يرجى مراجعة الإقرارين أدناه والموافقة عليهما لتفعيل ملف PawTap.',
-          consentAuthority: 'الصلاحية والموافقة على العرض العام للبيانات: أقر بأن عمري 18 عاماً على الأقل وأنني المالك القانوني أو الراعي المفوض لهذا الحيوان الأليف، وأوافق على جعل هذا الملف مرئياً للعامة عند مسحه.',
+          consentAuthority: 'الصلاحية والموافقة على العرض العام للبيانات: أقر بأن عمري 18 عاماً على الأقل وأنني المالك القانوني أو الراعي المفوض لهذا الحيوان الأليف، وأوافق على جعل هذا الملف—بما في ذلك صورة الحيوان الأليف وبيانات الاتصال وعنوان المنزل المُدخل—مرئياً للعامة دون تسجيل دخول عند مسحه.',
           consentOdmPre: 'إخلاء مسؤولية المصنّع (ODM) لشركة Contreras Designs LLC: لقد قرأت وأوافق على ',
-          consentOdmLink: 'اتفاقية إخلاء المسؤولية للأجهزة والبرمجيات ODM من Contreras Designs LLC (CD-PC-1.0)',
-          consentOdmPost: '، بما في ذلك حدود تقنية NFC السلبية وتنبيهات عنوان IP، والإعفاء الصريح من الإهمال، والتحكيم الملزم، والتنازل عن الدعاوى الجماعية.',
+          consentOdmLink: 'اتفاقية إخلاء المسؤولية للأجهزة والبرمجيات ODM لـ PawTap من Contreras Designs LLC (CD-PT-1.0)',
+          consentOdmPost: '، بما في ذلك الفصل القانوني الكامل عن PawTap، وإخلاء المسؤولية عن عدم كونه جهاز GPS أو شريحة إلكترونية، وإخلاء المسؤولية عن نشر عنوان المنزل وسلوك الحيوان أو عضّاته، وحدود تقنية NFC السلبية وتنبيهات IP، والإعفاء الصريح من الإهمال، وحد المسؤولية البالغ $0.00، والتحكيم الملزم، والتنازل عن الدعاوى الجماعية.',
           modalClose: 'إغلاق',
           saveActivate: 'حفظ الملف وتفعيله',
           savingProfile: 'جارٍ حفظ الملف...'
@@ -662,10 +662,10 @@
           emailPlaceholder: 'Entrez l’adresse e-mail...',
           step8Title: 'Tout est prêt !',
           step8Hint: 'Vous avez terminé toutes les étapes. Veuillez lire et accepter les deux déclarations ci-dessous pour activer ce profil PawTap.',
-          consentAuthority: 'Autorité et consentement aux données publiques : Je confirme avoir au moins 18 ans et être le propriétaire légal ou gardien autorisé de cet animal, et je consens à ce que ce profil soit publiquement visible lorsqu’il est scanné.',
+          consentAuthority: 'Autorité et consentement aux données publiques : Je confirme avoir au moins 18 ans et être le propriétaire légal ou gardien autorisé de cet animal, et je consens à ce que ce profil—y compris la photo de mon animal, mes coordonnées et l’adresse du domicile saisie—soit publiquement visible sans connexion lorsqu’il est scanné.',
           consentOdmPre: 'Décharge ODM de Contreras Designs LLC : J’ai lu et j’accepte la ',
-          consentOdmLink: 'Décharge de responsabilité matérielle, logicielle et ODM de Contreras Designs LLC (CD-PC-1.0)',
-          consentOdmPost: ', y compris les limites du NFC passif et des alertes IP, la décharge expresse de négligence, l’arbitrage obligatoire et la renonciation aux recours collectifs.',
+          consentOdmLink: 'Décharge de responsabilité matérielle, logicielle et ODM PawTap de Contreras Designs LLC (CD-PT-1.0)',
+          consentOdmPost: ', y compris la séparation juridique de PawTap, les avis non-GPS/non-puce électronique, les risques d’exposition de l’adresse et de comportement/morsure animale, les limites du NFC passif et des alertes IP, la décharge expresse de négligence, le plafond de responsabilité de 0,00 $, l’arbitrage obligatoire et la renonciation aux recours collectifs.',
           modalClose: 'Fermer',
           saveActivate: 'Enregistrer et activer le profil',
           savingProfile: 'Enregistrement du profil...'
@@ -704,10 +704,10 @@
           emailPlaceholder: 'メールアドレスを入力...',
           step8Title: '設定完了！',
           step8Hint: 'すべてのステップが完了しました。PawTap プロフィールを有効化するには、以下の2つの項目をご確認のうえチェックしてください。',
-          consentAuthority: '権限および公開データへの同意：私は18歳以上であり、このペットの正当な飼い主または権限を持つ管理者であることを確認し、スキャン時にこのプロフィールが公開表示されることに同意します。',
+          consentAuthority: '権限および公開データへの同意：私は18歳以上であり、このペットの正当な飼い主または権限を持つ管理者であることを確認し、スキャン時にログイン不要でこのプロフィール（ペットの写真、連絡先、入力した自宅住所を含む）が公開表示されることに同意します。',
           consentOdmPre: 'Contreras Designs LLC ODM免責同意：私は ',
-          consentOdmLink: 'Contreras Designs LLC ODMハードウェア・ソフトウェアおよび責任免除契約 (CD-PC-1.0)',
-          consentOdmPost: '（パッシブNFCおよびIP通知の制限、明示的過失免責、拘束力のある個別仲裁、集団訴訟放棄を含む）を読み、同意します。',
+          consentOdmLink: 'Contreras Designs LLC PawTap ODMハードウェア・ソフトウェアおよび責任免除契約 (CD-PT-1.0)',
+          consentOdmPost: '（PawTapとの完全な法人分離、GPS・マイクロチップ非代替免責、自宅住所公開および動物の行動・咬傷免責、パッシブNFCおよびIP通知の制限、明示的過失免責、$0.00責任上限、拘束力のある個別仲裁、集団訴訟放棄を含む）を読み、同意します。',
           modalClose: '閉じる',
           saveActivate: 'プロフィールを保存して有効化',
           savingProfile: 'プロフィールを保存中...'
@@ -746,10 +746,10 @@
           emailPlaceholder: 'Введите адрес эл. почты...',
           step8Title: 'Всё готово!',
           step8Hint: 'Вы прошли все шаги. Ознакомьтесь и подтвердите оба пункта ниже, чтобы активировать профиль PawTap.',
-          consentAuthority: 'Полномочия и согласие на публикацию данных: Я подтверждаю, что мне исполнилось 18 лет, я являюсь законным владельцем или уполномоченным опекуном этого питомца и даю согласие на публичное отображение этого профиля при сканировании.',
+          consentAuthority: 'Полномочия и согласие на публикацию данных: Я подтверждаю, что мне исполнилось 18 лет, я являюсь законным владельцем или уполномоченным опекуном этого питомца и даю согласие на публичное отображение этого профиля—включая фото питомца, контактные данные и указанный домашний адрес—без входа в систему при сканировании.',
           consentOdmPre: 'Освобождение от ответственности ODM Contreras Designs LLC: Я прочитал(а) и принимаю ',
-          consentOdmLink: 'Соглашение об освобождении от ответственности по оборудованию, ПО и ODM от Contreras Designs LLC (CD-PC-1.0)',
-          consentOdmPost: ', включая ограничения пассивного NFC и IP-уведомлений, прямое освобождение от ответственности за неосторожность, обязательный индивидуальный арбитраж и отказ от коллективных исков.',
+          consentOdmLink: 'Соглашение об освобождении от ответственности по оборудованию, ПО и ODM PawTap от Contreras Designs LLC (CD-PT-1.0)',
+          consentOdmPost: ', включая юридическую независимость от PawTap, отказ от статуса GPS/микрочипа, риски публикации домашнего адреса и поведения/укусов животных, ограничения пассивного NFC и IP-уведомлений, прямое освобождение от ответственности за неосторожность, лимит ответственности $0.00, обязательный индивидуальный арбитраж и отказ от коллективных исков.',
           modalClose: 'Закрыть',
           saveActivate: 'Сохранить профиль и активировать',
           savingProfile: 'Сохранение профиля...'
