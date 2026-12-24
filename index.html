@@ -86,10 +86,10 @@
       .autocomplete-items div:last-child { border-bottom: none; }
       .autocomplete-items div:hover { background-color: #e9e9e9; }
 
-      /* ACTIVATED PROFILE VIEW (COMPACT LAYOUT + TOP-RIGHT LANGUAGE SWITCHER) */
-      #profileView { padding: 16px 18px 24px; text-align: center; position: relative; }
+      /* ACTIVATED PROFILE VIEW (ORIGINAL SPACING + TOP-RIGHT LANGUAGE SWITCHER + SINGLE-ROW BUTTONS) */
+      #profileView { padding: 18px 24px 28px; text-align: center; position: relative; }
 
-      .profile-top-bar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px; position: relative; }
+      .profile-top-bar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 12px; position: relative; }
       .profile-lang-wrap { position: relative; display: inline-block; }
       .profile-lang-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; background: #f8f9fa; border: 1px solid #d5dce4; border-radius: 999px; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: background-color 0.15s, border-color 0.15s; }
       .profile-lang-toggle:hover { background: #eef4ff; border-color: var(--primary-blue); }
@@ -103,16 +103,17 @@
       .profile-lang-option-left { display: flex; align-items: center; gap: 9px; }
       .profile-lang-option-sub { font-size: 0.78rem; color: #6c757d; font-weight: 400; }
 
-      #profileView h2 { color: #333; margin-top: 0; margin-bottom: 14px; line-height: 1.25; font-size: 1.65rem; font-weight: 700; }
-      .profile-pic { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary-blue); margin: 0 auto 12px; display: none; background-color: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-      #profileView h3 { color: #000000; font-weight: 900; text-transform: uppercase; margin: 0 0 12px 0; font-size: 1.9rem; letter-spacing: 1px; line-height: 1.15; display: none; }
+      #profileView h2 { color: #333; margin-top: 0; margin-bottom: 20px; line-height: 1.3; font-size: 1.8rem; font-weight: 700; }
+      .profile-pic { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary-blue); margin: 0 auto 20px; display: none; background-color: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+      #profileView h3 { color: #000000; font-weight: 900; text-transform: uppercase; margin-top: 0; margin-bottom: 18px; font-size: 2rem; letter-spacing: 1px; line-height: 1.15; display: none; }
+      #profileView p.subtitle { color: #444; margin-top: 0; margin-bottom: 22px; line-height: 1.5; font-size: 1.15rem; }
 
-      .info-section { background: #f8f9fa; border-radius: 10px; padding: 12px 15px; margin-bottom: 14px; text-align: start; display: none; border: 1px solid #e9ecef; }
-      .info-item { margin-bottom: 5px; font-size: 1.08rem; color: #333; line-height: 1.3; display: none; }
+      .info-section { background: #f8f9fa; border-radius: 10px; padding: 18px; margin-bottom: 22px; text-align: start; display: none; border: 1px solid #e9ecef; }
+      .info-item { margin-bottom: 10px; font-size: 1.12rem; color: #333; line-height: 1.45; display: none; }
       .info-item:last-child { margin-bottom: 0; }
       .info-item strong { color: var(--primary-dark); font-weight: 700; }
 
-      .contact-group-label { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); margin: 0 0 7px 0; text-align: start; display: none; }
+      .contact-group-label { font-size: 1.18rem; font-weight: 700; color: var(--primary-dark); margin: 0 0 10px 0; text-align: start; display: none; }
       .btn-row { display: flex; gap: 8px; margin-bottom: 6px; }
       .action-btn { padding: 12px 8px; font-size: 1rem; font-weight: bold; cursor: pointer; border: none; border-radius: 8px; display: none; flex: 1; text-decoration: none; box-sizing: border-box; text-align: center; align-items: center; justify-content: center; gap: 5px; transition: opacity 0.2s, transform 0.1s; }
       .action-btn:active { transform: scale(0.98); }
@@ -120,7 +121,7 @@
       .text-btn { background: var(--primary-blue); color: white; }
       .email-btn { background: var(--danger-red); color: white; }
 
-      .profile-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e9ecef; text-align: center; }
+      .profile-footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e9ecef; text-align: center; }
       .profile-footer img { max-width: 140px; opacity: 0.85; }
 
       .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; animation: fadeIn 0.2s ease-in-out; }
@@ -312,6 +313,7 @@
       <h2 id="greetingTitle">Thank you for finding me!</h2>
       <img id="profilePetPhoto" class="profile-pic" alt="Pet Photo" onerror="this.style.display='none';" />
       <h3 id="petNameDisplay"></h3>
+      <p class="subtitle" id="subtitleText">Please use the buttons below to reunite me with my owner.</p>
 
       <div id="infoSection" class="info-section">
         <div id="infoMannerisms" class="info-item"></div>
@@ -463,6 +465,8 @@
           savingProfile: 'Saving Profile...',
           // Activated Profile UI & Bilingual Urgent Alerts
           greetingTitle: 'Thank you for finding me!',
+          subtitleWithOwner: 'Please use the buttons below to reunite me with my owner, {owner}.',
+          subtitleGeneric: 'Please use the buttons below to reunite me with my owner.',
           lblMannerisms: 'Mannerisms',
           lblHomeAddress: 'Home Address',
           lblOwner: 'Owner',
@@ -521,6 +525,8 @@
           saveActivate: 'Guardar perfil y activar',
           savingProfile: 'Guardando perfil...',
           greetingTitle: '¡Gracias por encontrarme!',
+          subtitleWithOwner: 'Por favor use los botones de abajo para reunirme con mi dueño, {owner}.',
+          subtitleGeneric: 'Por favor use los botones de abajo para reunirme con mi dueño.',
           lblMannerisms: 'Comportamiento',
           lblHomeAddress: 'Dirección del hogar',
           lblOwner: 'Dueño',
@@ -579,6 +585,8 @@
           saveActivate: '保存档案并激活',
           savingProfile: '正在保存档案...',
           greetingTitle: '谢谢您找到我！',
+          subtitleWithOwner: '请使用下方按钮帮我与主人 {owner} 团聚。',
+          subtitleGeneric: '请使用下方按钮帮我与主人团聚。',
           lblMannerisms: '宠物习性',
           lblHomeAddress: '家庭住址',
           lblOwner: '主人',
@@ -637,6 +645,8 @@
           saveActivate: '儲存檔案並啟用',
           savingProfile: '正在儲存檔案...',
           greetingTitle: '謝謝您找到我！',
+          subtitleWithOwner: '請使用下方按鈕幫我與主人 {owner} 團聚。',
+          subtitleGeneric: '請使用下方按鈕幫我與主人團聚。',
           lblMannerisms: '寵物習性',
           lblHomeAddress: '家庭住址',
           lblOwner: '主人',
@@ -695,6 +705,8 @@
           saveActivate: 'Lưu hồ sơ & Kích hoạt',
           savingProfile: 'Đang lưu hồ sơ...',
           greetingTitle: 'Cảm ơn bạn đã tìm thấy tôi!',
+          subtitleWithOwner: 'Vui lòng sử dụng các nút bên dưới để giúp tôi đoàn tụ với chủ của mình, {owner}.',
+          subtitleGeneric: 'Vui lòng sử dụng các nút bên dưới để giúp tôi đoàn tụ với chủ của mình.',
           lblMannerisms: 'Tính cách',
           lblHomeAddress: 'Địa chỉ nhà',
           lblOwner: 'Chủ sở hữu',
@@ -753,6 +765,8 @@
           saveActivate: 'حفظ الملف وتفعيله',
           savingProfile: 'جارٍ حفظ الملف...',
           greetingTitle: 'شكراً لك على العثور عليّ!',
+          subtitleWithOwner: 'يرجى استخدام الأزرار أدناه لإعادتي إلى مالكي، {owner}.',
+          subtitleGeneric: 'يرجى استخدام الأزرار أدناه لإعادتي إلى مالكي.',
           lblMannerisms: 'الطباع',
           lblHomeAddress: 'عنوان المنزل',
           lblOwner: 'المالك',
@@ -811,6 +825,8 @@
           saveActivate: 'Enregistrer et activer le profil',
           savingProfile: 'Enregistrement du profil...',
           greetingTitle: 'Merci de m’avoir trouvé !',
+          subtitleWithOwner: 'Veuillez utiliser les boutons ci-dessous pour me réunir avec mon propriétaire, {owner}.',
+          subtitleGeneric: 'Veuillez utiliser les boutons ci-dessous pour me réunir avec mon propriétaire.',
           lblMannerisms: 'Comportement',
           lblHomeAddress: 'Adresse du domicile',
           lblOwner: 'Propriétaire',
@@ -869,6 +885,8 @@
           saveActivate: 'プロフィールを保存して有効化',
           savingProfile: 'プロフィールを保存中...',
           greetingTitle: '見つけてくれてありがとうございます！',
+          subtitleWithOwner: '下のボタンを使って、飼い主の {owner} さんへ連絡してください。',
+          subtitleGeneric: '下のボタンを使って、飼い主へ連絡してください。',
           lblMannerisms: '性格・注意点',
           lblHomeAddress: 'ご自宅の住所',
           lblOwner: '飼い主',
@@ -927,6 +945,8 @@
           saveActivate: 'Сохранить профиль и активировать',
           savingProfile: 'Сохранение профиля...',
           greetingTitle: 'Спасибо, что нашли меня!',
+          subtitleWithOwner: 'Пожалуйста, используйте кнопки ниже, чтобы вернуть меня владельцу — {owner}.',
+          subtitleGeneric: 'Пожалуйста, используйте кнопки ниже, чтобы вернуть меня владельцу.',
           lblMannerisms: 'Особенности поведения',
           lblHomeAddress: 'Домашний адрес',
           lblOwner: 'Владелец',
@@ -1480,8 +1500,16 @@
         document.getElementById('profileView').setAttribute('dir', dict.dir);
         document.getElementById('locationModal').setAttribute('dir', dict.dir);
 
-        // Greeting header
+        // Greeting header & reunion subtitle (Owner Name stays verbatim)
         document.getElementById('greetingTitle').textContent = dict.greetingTitle;
+        const ownerNameRaw = (contact.ownerName !== null && contact.ownerName !== undefined) ? String(contact.ownerName).trim() : '';
+        const subtitleEl = document.getElementById('subtitleText');
+        if (ownerNameRaw) {
+          const safeOwnerHtml = '<bdi>' + escapeHtml(ownerNameRaw) + '</bdi>';
+          subtitleEl.innerHTML = escapeHtml(dict.subtitleWithOwner).replace('{owner}', safeOwnerHtml);
+        } else {
+          subtitleEl.textContent = dict.subtitleGeneric;
+        }
 
         // Mannerisms (translated via Column P JSON, fallback to MasterDB value); Address stays verbatim
         const mannerismsVal = (trans.mannerisms !== null && trans.mannerisms !== undefined && String(trans.mannerisms).trim() !== '')
@@ -1508,10 +1536,13 @@
         document.getElementById('infoSection').style.display = hasExtraInfo ? 'block' : 'none';
 
         // Owner label (Owner Name stays verbatim) & single-row action buttons
-        const ownerNameRaw = (contact.ownerName !== null && contact.ownerName !== undefined) ? String(contact.ownerName).trim() : '';
         const ownerLabelEl = document.getElementById('ownerContactLabel');
         if (ownerPhoneCache || ownerEmailCache) {
-          ownerLabelEl.textContent = ownerNameRaw ? (dict.lblOwner + ': ' + ownerNameRaw) : dict.lblOwner;
+          if (ownerNameRaw) {
+            ownerLabelEl.innerHTML = escapeHtml(dict.lblOwner) + ': <bdi>' + escapeHtml(ownerNameRaw) + '</bdi>';
+          } else {
+            ownerLabelEl.textContent = dict.lblOwner;
+          }
           ownerLabelEl.style.display = 'block';
         }
 
